@@ -1,0 +1,140 @@
+<!-- =========================================================
+     TEAMS OF TOMORROW — The Sanctuary
+     Paste into a Circle.so Custom HTML block.
+     Footer is separate — paste tot-footer.html after this block.
+     Self-contained: Google Fonts + scoped styles + markup.
+     Images served from Circle's media library (assets-v2.circle.so).
+     ========================================================= -->
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+
+.tots {
+  /* brand core */
+  --teal:        #034159;
+  --teal-deep:   #02313f;
+  --teal-900:    #02212c;
+  --sand:        #bfa084;
+  --sand-200:    #e3d6c4;
+  --green:       #a4bf69;
+  --amber:       #f2955e;
+  --paper:       #ece7dd;
+
+  /* tweakable */
+  --band:        #034159;
+  --accent:      #f2955e;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif:   "Instrument Serif", Georgia, serif;
+  --font-body:    "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.14  0 0 0 0 0.19  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+
+  position: relative;
+  background: var(--band);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(64px, 10vw, 132px) 24px clamp(56px, 8vw, 96px);
+}
+.tots *, .tots *::before, .tots *::after { box-sizing: border-box; }
+
+/* atmosphere — grain + a faint ember glow rising from the fire */
+.tots::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.3; mix-blend-mode: multiply; background-image: var(--grain);
+}
+.tots::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 118%, rgba(242,149,94,0.16), transparent 60%),
+    radial-gradient(100% 80% at 50% -20%, rgba(164,191,105,0.10), transparent 55%);
+}
+
+.tots .col { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; text-align: center; }
+
+/* logo */
+.tots .logo { height: clamp(40px, 5vw, 50px); width: auto; display: block; margin: 0 auto clamp(40px, 6vw, 60px); opacity: 0.9; }
+
+/* eyebrow */
+.tots .eyebrow {
+  font-family: var(--font-body); font-size: 12px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--sand); font-weight: 500;
+  margin: 0 0 clamp(24px, 3vw, 34px);
+}
+
+/* title */
+.tots h1 {
+  font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(46px, 7vw, 78px); line-height: 1.02; letter-spacing: -0.02em;
+  color: var(--paper); margin: 0 0 clamp(28px, 3.5vw, 40px);
+  font-variation-settings: "opsz" 120, "SOFT" 40;
+}
+
+/* centred hairline */
+.tots .rule { width: 44px; height: 1px; background: rgba(191,160,132,0.6); margin: 0 auto; }
+
+/* the litany — six serif lines */
+.tots .litany { margin: clamp(40px, 6vw, 64px) auto clamp(44px, 6vw, 68px); max-width: 540px; }
+.tots .litany p {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(23px, 3vw, 30px); line-height: 1.5; color: var(--paper);
+  margin: 0 0 10px;
+}
+.tots .litany p:last-child { margin-bottom: 0; margin-top: 22px; font-size: clamp(19px, 2.3vw, 23px); color: var(--sand-200); }
+
+/* image */
+.tots .media { margin: 0 auto clamp(44px, 6vw, 64px); max-width: 580px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(0,0,0,0.6); }
+.tots .media img { width: 100%; height: auto; display: block; }
+.tots.no-photo .media { display: none; }
+
+/* single paragraph */
+.tots .lede {
+  font-family: var(--font-body); font-size: clamp(17px, 1.9vw, 19px); line-height: 1.85;
+  color: rgba(236,231,221,0.92); margin: 0 auto clamp(48px, 7vw, 80px); max-width: 560px;
+}
+
+/* closing note */
+.tots .closing { max-width: 500px; margin: 0 auto; }
+.tots .closing .when {
+  font-family: var(--font-serif); font-style: italic; font-size: clamp(18px, 2.1vw, 21px);
+  color: var(--sand); margin: 0 0 8px; letter-spacing: 0.01em;
+}
+.tots .closing .who { font-size: 14px; line-height: 1.7; color: rgba(236,231,221,0.7); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .tots * { transition-duration: 0.001ms !important; } }
+</style>
+
+<div class="tots" id="tots">
+  <div class="col">
+    <img class="logo" src="https://assets-v2.circle.so/448wal1ioso8511x0tlwt1pxnhed" alt="Teams of Tomorrow">
+    <p class="eyebrow">The Standing Table</p>
+    <h1>The Sanctuary</h1>
+    <div class="rule"></div>
+
+    <div class="litany">
+      <p>Six leaders.</p>
+      <p>Twelve months.</p>
+      <p>Two gatherings a year.</p>
+      <p>No content, no curriculum, no record of what is said in the room.</p>
+    </div>
+
+    <div class="media">
+      <img src="https://assets-v2.circle.so/ianies7k6po7zfnnyrs6wyiqj240" alt="A small group of leaders gathered around a fire on a hillside at dusk">
+    </div>
+
+    <p class="lede">A standing table for leaders who are building something that will outlast them, and who need a small group of peers at similar altitude to think alongside.</p>
+
+    <div class="rule" style="margin-bottom:clamp(40px,6vw,60px)"></div>
+
+    <div class="closing">
+      <p class="when">Opening later in 2026</p>
+      <p class="who">The first members will be approached in September.</p>
+    </div>
+  </div>
+</div>
